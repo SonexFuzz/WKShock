@@ -9,15 +9,25 @@ namespace WKShock.HarmonyPatches
     {
         [HarmonyPatch("Damage")]
         [HarmonyPrefix]
-        public static void BeforePlayerTakesDamage(ENT_Player __instance, Damageable.DamageInfo info, bool ___godmode, float ___health)
+        public static void Prefix(float ___health, out float __state)
+        {
+            __state = ___health;
+        }
+
+        [HarmonyPatch("Damage")]
+        [HarmonyPostfix]
+        public static void Postfix(ENT_Player __instance, bool __result, float ___health, float __state)
         {
             if (WKShockPlugin.PiShock == null || WKShockPlugin.PiShock.Controller == null) return;
             if (!WKShockPlugin.PiShock.ModEnabled.Value) return;
-            if (___godmode || info.amount <= 0f) return;
-            bool isLethal = (___health - info.amount) <= 0f;
-            if (isLethal) return;
+            
+            float healthLost = __state - ___health;
+            
+            if (healthLost <= 0f) return;
+            
+            if (___health <= 0f || __result == true) return;
 
-            Debug.Log($"Player hit for {info.amount} damage.");
+            Debug.Log($"Player hit for {healthLost} damage.");
 
             if (WKShockPlugin.PiShock.EnableShock.Value)
             {

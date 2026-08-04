@@ -27,6 +27,9 @@ namespace WKShock
         public ConfigEntry<bool> EnableDeathShock { get; private set; }
         public ConfigEntry<int> DeathShockIntensity { get; private set; }
         public ConfigEntry<int> DeathShockDuration { get; private set; }
+        public ConfigEntry<bool> EnableDeathVibrate { get; private set; }
+        public ConfigEntry<int> DeathVibrateIntensity { get; private set; }
+        public ConfigEntry<int> DeathVibrateDuration { get; private set; }
         public PiShockController Controller { get; private set; }
 
         public PiShockLogin(ConfigFile config, ManualLogSource logger)
@@ -36,16 +39,19 @@ namespace WKShock
             _username = config.Bind("1. PiShock Credentials", "Username", "", "Your PiShock Username");
             _apiKey = config.Bind("1. PiShock Credentials", "APIKey", "", "Your PiShock API Key");
             _shareCodes = config.Bind("1. PiShock Credentials", "ShareCodes", "", "Comma separated share codes");
-            ModEnabled = config.Bind("2. Gameplay Settings", "Mod Enabled", true, "Master switch to enable or disable all mod triggers.");
-            EnableShock = config.Bind("3. Shock Settings", "Enable Shock", true, "Send a shock when taking damage.");
-            ShockIntensity = config.Bind("3. Shock Settings", "Shock Intensity", 25, new ConfigDescription("Intensity of the shock (1-100).", new AcceptableValueRange<int>(1, 100)));
-            ShockDuration = config.Bind("3. Shock Settings", "Shock Duration", 1, new ConfigDescription("Duration of the shock in seconds (1-10).", new AcceptableValueRange<int>(1, 10)));
-            EnableVibrate = config.Bind("4. Vibrate Settings", "Enable Vibrate", false, "Send a vibration when taking damage.");
-            VibrateIntensity = config.Bind("4. Vibrate Settings", "Vibrate Intensity", 50, new ConfigDescription("Intensity of the vibration (1-100).", new AcceptableValueRange<int>(1, 100)));
-            VibrateDuration = config.Bind("4. Vibrate Settings", "Vibrate Duration", 1, new ConfigDescription("Duration of the vibration in seconds (1-10).", new AcceptableValueRange<int>(1, 10)));
-            EnableDeathShock = config.Bind("5. Death Settings", "Enable Death Shock", true, "Send a massive shock when dying.");
-            DeathShockIntensity = config.Bind("5. Death Settings", "Death Shock Intensity", 50, new ConfigDescription("Intensity of the death shock (1-100).", new AcceptableValueRange<int>(1, 100)));
-            DeathShockDuration = config.Bind("5. Death Settings", "Death Shock Duration", 3, new ConfigDescription("Duration of the death shock in seconds (1-10).", new AcceptableValueRange<int>(1, 10)));
+            ModEnabled = config.Bind("2. Full Toggle", "Mod Enabled", true, "Master switch to enable or disable all mod triggers.");
+            EnableShock = config.Bind("3. Damage Settings", "Enable Shock", true, "Shock on damage.");
+            ShockIntensity = config.Bind("3. Damage Settings", "Shock Intensity", 25, new ConfigDescription("Intensity of the shock (1-100).", new AcceptableValueRange<int>(1, 100)));
+            ShockDuration = config.Bind("3. Damage Settings", "Shock Duration", 1, new ConfigDescription("Duration of the shock in seconds (1-10).", new AcceptableValueRange<int>(1, 10)));
+            EnableVibrate = config.Bind("3. Damage Settings", "Enable Vibrate", false, "Vibrate on damage.");
+            VibrateIntensity = config.Bind("3. Damage Settings", "Vibrate Intensity", 50, new ConfigDescription("Intensity of the vibration (1-100).", new AcceptableValueRange<int>(1, 100)));
+            VibrateDuration = config.Bind("3. Damage Settings", "Vibrate Duration", 1, new ConfigDescription("Duration of the vibration in seconds (1-10).", new AcceptableValueRange<int>(1, 10)));
+            EnableDeathShock = config.Bind("4. Death Settings", "Enable Death Shock", true, "Shock on death.");
+            DeathShockIntensity = config.Bind("4. Death Settings", "Death Shock Intensity", 50, new ConfigDescription("Intensity of the death shock (1-100).", new AcceptableValueRange<int>(1, 100)));
+            DeathShockDuration = config.Bind("4. Death Settings", "Death Shock Duration", 3, new ConfigDescription("Duration of the death shock in seconds (1-10).", new AcceptableValueRange<int>(1, 10)));
+            EnableDeathVibrate = config.Bind("4. Death Settings", "Enable Death Vibrate", true, "Vibrate on death.");
+            DeathVibrateIntensity = config.Bind("4. Death Settings", "Death Vibrate Intensity", 50, new ConfigDescription("Intensity of the vibrate shock (1-100).", new AcceptableValueRange<int>(1, 100)));
+            DeathVibrateDuration = config.Bind("4. Death Settings", "Death Vibrate Duration", 3, new ConfigDescription("Duration of the death shock in seconds (1-10).", new AcceptableValueRange<int>(1, 10)));
         }
 
         public async Task InitializeAsync()

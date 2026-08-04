@@ -3,7 +3,7 @@ using HarmonyLib;
 
 namespace WKShock
 {
-    [BepInPlugin("com.xironix.wkshock", "WKShock", "1.0.0")]
+    [BepInPlugin("com.xironix.wkshock", "WKShock", "1.1.0")]
     public class WKShockPlugin : BaseUnityPlugin
     {
         public static PiShockLogin PiShock { get; private set; }
